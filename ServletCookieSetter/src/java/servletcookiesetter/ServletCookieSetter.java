@@ -1,0 +1,64 @@
+package servletcookiesetter;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+import javax.servlet.ServletException;
+import javax.servlet.http.Cookie;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+public class ServletCookieSetter extends HttpServlet {
+
+    protected void processRequest(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        
+        Cookie firstName = new Cookie("first_name",request.getParameter("first_name"));
+        Cookie lastName = new Cookie("last_name",request.getParameter("last_name"));
+        
+        firstName.setMaxAge(60*60*24);
+        lastName.setMaxAge(60*60*24);
+        
+        response.addCookie(firstName);
+        response.addCookie(lastName);
+        
+        response.setContentType("text/html;charset=UTF-8");
+        PrintWriter out = response.getWriter();
+        String title = "Setting Cookies Example";
+        String docType =
+         "<!doctype html public \"-//w3c//dtd html 4.0 " + "transitional//en\">\n";
+      
+        out.println(docType +
+         "<html>\n" +
+            "<head><title>" + title + "</title></head>\n" +
+            
+            "<body bgcolor = \"#f0f0f0\">\n" +
+               "<h1 align = \"center\">" + title + "</h1>\n" +
+               "<ul>\n" +
+                  "  <li><b>First Name</b>: "
+                  + request.getParameter("first_name") + "\n" +
+                  "  <li><b>Last Name</b>: "
+                  + request.getParameter("last_name") + "\n" +
+               "</ul>\n" +
+            "</body></html>"
+      );
+    }
+
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        processRequest(request, response);
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        processRequest(request, response);
+    }
+
+    @Override
+    public String getServletInfo() {
+        return "Short description";
+    }
+
+}
